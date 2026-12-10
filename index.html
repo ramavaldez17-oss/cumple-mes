@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para vos, mi amor ♡</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Georgia, serif;
+  color: #f5eaff;
+  background: #100b20;
+}
+
+/* PAISAJE */
+
+.sky {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 100%, #673878 0%, transparent 55%),
+    linear-gradient(to bottom, #0b0919, #21132f 75%);
+  z-index: -5;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, white 99%, transparent),
+    radial-gradient(2px 2px at 30% 40%, #e5c9ff 99%, transparent),
+    radial-gradient(2px 2px at 70% 15%, white 99%, transparent),
+    radial-gradient(1px 1px at 85% 55%, white 99%, transparent),
+    radial-gradient(2px 2px at 50% 30%, #e5c9ff 99%, transparent),
+    radial-gradient(1px 1px at 20% 70%, white 99%, transparent);
+  background-size: 250px 250px;
+  animation: twinkle 4s infinite alternate;
+  z-index: -4;
+}
+
+@keyframes twinkle {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+
+.moon {
+  position: fixed;
+  top: 12%;
+  right: 15%;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background: #f1dcff;
+  box-shadow: 0 0 25px #d5a5ff, 0 0 70px #9b4fcb;
+  z-index: -3;
+}
+
+.mountains {
+  position: fixed;
+  bottom: 27%;
+  width: 100%;
+  height: 180px;
+  background: #25152f;
+  clip-path: polygon(
+    0 70%, 15% 30%, 30% 65%,
+    45% 20%, 60% 65%, 78% 25%,
+    100% 70%, 100% 100%, 0 100%
+  );
+  z-index: -2;
+}
+
+.field {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 35%;
+  background: linear-gradient(#302044, #11101b);
+  border-radius: 50% 50% 0 0 / 12% 12% 0 0;
+  z-index: -1;
+}
+
+/* FLORES */
+
+.flower {
+  position: fixed;
+  bottom: 4%;
+  font-size: 25px;
+  animation: sway 4s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+.f1 { left: 10%; }
+.f2 { left: 25%; bottom: 9%; }
+.f3 { left: 78%; bottom: 7%; }
+.f4 { left: 90%; }
+
+@keyframes sway {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(8deg); }
+}
+
+/* LUCIÉRNAGAS */
+
+.firefly {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f3d4ff;
+  box-shadow: 0 0 12px 4px #c66aff;
+  animation: fly 6s infinite alternate ease-in-out;
+  z-index: 0;
+}
+
+.a { left: 20%; top: 65%; }
+.b { left: 75%; top: 72%; animation-delay: 2s; }
+.c { left: 55%; top: 80%; animation-delay: 1s; }
+.d { left: 88%; top: 60%; animation-delay: 3s; }
+
+@keyframes fly {
+  from { transform: translate(0, 0); opacity: .2; }
+  to { transform: translate(25px, -45px); opacity: 1; }
+}
+
+/* TRANSICIONES */
+
+.screen {
+  min-height: 100vh;
+  width: 100%;
+  padding: 100px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  z-index: 2;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(60px);
+
+  transition:
+    opacity .85s ease,
+    transform .85s cubic-bezier(.22, 1, .36, 1),
+    visibility .85s;
+}
+
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.screen.leaving {
+  opacity: 0;
+  transform: translateX(-60px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* TEXTOS */
+
+h1 {
+  font-size: clamp(2rem, 7vw, 4rem);
+  color: #f1dfff;
+  text-shadow: 0 0 20px #b000e8;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 1.1rem;
+  line-height: 1.9;
+  color: #ead9f5;
+  max-width: 600px;
+  margin-top: 12px;
+}
+
+.date {
+  margin-top: 25px;
+  letter-spacing: 4px;
+  font-size: .85rem;
+  color: #d5a5ff;
+}
+
+/* TARJETAS */
+
+.message-card {
+  width: min(100%, 650px);
+  padding: 30px 25px;
+  border: 1px solid rgba(229, 201, 255, .35);
+  border-radius: 22px;
+  background: rgba(19, 11, 31, .65);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 35px rgba(176, 0, 232, .12);
+}
+
+.decoration {
+  font-size: 2rem;
+  margin-bottom: 18px;
+}
+
+.signature {
+  color: #d5a5ff;
+  font-style: italic;
+  margin-top: 25px;
+}
+
+/* BOTONES */
+
+button {
+  margin-top: 30px;
+  padding: 15px 25px;
+  border: 1px solid #d5a5ff;
+  border-radius: 30px;
+  background: rgba(111, 54, 151, .35);
+  color: #fff0ff;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(176, 0, 232, .25);
+  transition: .3s;
+}
+
+button:hover {
+  background: #7136b8;
+  box-shadow: 0 0 28px #b000e8;
+  transform: translateY(-3px);
+}
+
+/* CIERRE */
+
+.final-title {
+  font-size: clamp(2rem, 7vw, 3.5rem);
+}
+
+.final-promise {
+  font-size: 1.3rem;
+  line-height: 2;
+  color: #f1dfff;
+  text-shadow: 0 0 12px rgba(176, 0, 232, .5);
+}
+
+@media (max-width: 600px) {
+  .moon {
+    width: 55px;
+    height: 55px;
+    right: 10%;
+    top: 8%;
+  }
+
+  .message-card {
+    padding: 25px 18px;
+  }
+
+  .screen {
+    padding: 75px 18px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FONDO -->
+
+<div class="sky"></div>
+<div class="stars"></div>
+<div class="moon"></div>
+<div class="mountains"></div>
+<div class="field"></div>
+
+<div class="flower f1">🌸</div>
+<div class="flower f2">🌷</div>
+<div class="flower f3">🌸</div>
+<div class="flower f4">🌷</div>
+
+<div class="firefly a"></div>
+<div class="firefly b"></div>
+<div class="firefly c"></div>
+<div class="firefly d"></div>
+
+
+<!-- 1. BIENVENIDA -->
+
+<section class="screen active" id="welcome">
+
+  <h1>¡Feliz cumple-mes, mi amor!</h1>
+
+  <p>
+    Preparé un pequeño lugar<br>
+    donde guardar algunas de las cosas<br>
+    que siento por vos.
+  </p>
+
+  <div class="date">21 · 12 · 2026</div>
+
+  <button onclick="changeScreen('welcome', 'message')">
+    Hay algo que quiero contarte...
+  </button>
+
+</section>
+
+
+<!-- 2. COSAS LINDAS -->
+
+<section class="screen" id="message">
+
+  <div class="message-card">
+
+    <div class="decoration">♡ ✨ ♡</div>
+
+    <h1>Hay tantas cosas lindas en vos...</h1>
+
+    <p>
+      Si tuviera que elegir una de las primeras
+      cosas que me enamoraron de vos,
+      sería tu forma de tratarme.
+    </p>
+
+    <p>
+      Esa dulzura que tenés, la ternura con la
+      que me hablás y esa manera tan tuya de
+      alegrarte por mis logros y mis objetivos.
+    </p>
+
+    <p>
+      Me encanta tu personalidad, tu manera
+      de ver el mundo, tus sueños, tus metas
+      y hasta esas pequeñas cositas tuyas
+      que te hacen ser vos.
+    </p>
+
+    <p>
+      Nunca quisiera que dudes de lo especial
+      que sos para mí.
+    </p>
+
+    <p class="signature">
+      Porque si algo tengo claro, es que te elegiría a vos. ♡
+    </p>
+
+  </div>
+
+  <button onclick="changeScreen('message', 'meaning')">
+    Pero hay algo más que quiero que sepas...
+  </button>
+
+</section>
+
+
+<!-- 3. LO QUE SIGNIFICÁS -->
+
+<section class="screen" id="meaning">
+
+  <div class="message-card">
+
+    <div class="decoration">☾ ✨ ♡</div>
+
+    <h1>Lo que significás para mí</h1>
+
+    <p>
+      A veces tengo días en los que las cosas
+      no salen como quisiera, pero alcanza con
+      escuchar tu voz para sentir un poquito
+      más de tranquilidad.
+    </p>
+
+    <p>
+      Me encanta escucharte feliz, saber cómo
+      estuvo tu día y compartir aunque sea
+      unos minutos con vos.
+    </p>
+
+    <p>
+      Y es curioso, porque no necesitamos hacer
+      algo extraordinario para hacerme feliz.
+      Mirar una película, hablar a la noche
+      o simplemente quedarnos dormidos en llamada
+      ya significa muchísimo para mí.
+    </p>
+
+    <p>
+      Porque no se trata solamente de lo que
+      hacemos, sino de que sea con vos.
+    </p>
+
+    <p class="signature">
+      Sos mi lugarcito de tranquilidad. ♡
+    </p>
+
+  </div>
+
+  <button onclick="changeScreen('meaning', 'reflection')">
+    Quiero contarte algo más...
+  </button>
+
+</section>
+
+
+<!-- 4. REFLEXIÓN FINAL -->
+
+<section class="screen" id="reflection">
+
+  <div class="message-card">
+
+    <div class="decoration">✧ ♡ ✧</div>
+
+    <h1 class="final-title">Si alguna vez lo olvidás...</h1>
+
+    <p>
+      Quiero que tengas siempre presente
+      que no importa cuántas dificultades
+      puedan aparecer, ni cuántas cosas
+      tengamos que atravesar.
+    </p>
+
+    <p>
+      Yo voy a seguir eligiéndote.
+      No quisiera cambiarte por nadie,
+      ni existe algo que pueda medir
+      lo enorme que es lo que siento por vos.
+    </p>
+
+    <p>
+      Me encanta compartir mis días con vos,
+      descubrirte un poquito más y pensar
+      en todo lo que todavía nos queda por vivir.
+    </p>
+
+    <p class="final-promise">
+      Prometo tener toda mi vida...<br>
+      no, no toda mi vida,<br>
+      sino toda mi eternidad con vos,<br>
+      porque sos esa persona<br>
+      que siempre voy a elegir.
+    </p>
+
+    <p class="signature">
+      Te quiero muchísimo, mi amor. ♡
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function changeScreen(currentId, nextId) {
+
+  const current = document.getElementById(currentId);
+  const next = document.getElementById(nextId);
+
+  if (!current || !next) return;
+
+  current.classList.remove("active");
+  current.classList.add("leaving");
+
+  next.classList.remove("leaving");
+  next.classList.add("active");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+</script>
+
+</body>
+</html>
