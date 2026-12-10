@@ -198,6 +198,76 @@ p {
   color: #d5a5ff;
 }
 
+/* NUEVO CONTADOR */
+
+.counter {
+  width: min(100%, 430px);
+  margin-top: 25px;
+  padding: 22px 18px;
+  border: 1px solid rgba(213, 165, 255, .35);
+  border-radius: 20px;
+  background: rgba(19, 11, 31, .65);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 30px rgba(176, 0, 232, .15);
+}
+
+.counter-heading {
+  font-size: 1rem;
+  color: #d5a5ff;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.counter-date {
+  font-size: 1.3rem;
+  color: #f5eaff;
+  margin-bottom: 18px;
+}
+
+.counter-calendar {
+  font-size: clamp(1.35rem, 5vw, 1.8rem);
+  font-weight: bold;
+  color: #e4c3ff;
+  text-shadow: 0 0 15px rgba(176, 0, 232, .5);
+  margin-bottom: 18px;
+}
+
+.counter-units {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.counter-unit {
+  padding: 12px 5px;
+  border-radius: 12px;
+  background: rgba(106, 67, 139, .25);
+  border: 1px solid rgba(213, 165, 255, .18);
+}
+
+.counter-number {
+  display: block;
+  font-size: 1.65rem;
+  color: #ffffff;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter-label {
+  display: block;
+  margin-top: 5px;
+  font-size: .75rem;
+  color: #d5a5ff;
+  letter-spacing: 1px;
+}
+
+.counter-footer {
+  margin-top: 17px;
+  font-size: .9rem;
+  color: #d9c4e9;
+  font-style: italic;
+}
+
 /* TARJETAS */
 
 .message-card {
@@ -271,6 +341,10 @@ button:hover {
   .screen {
     padding: 75px 18px;
   }
+
+  .counter {
+    padding: 18px 12px;
+  }
 }
 
 </style>
@@ -310,6 +384,47 @@ button:hover {
   </p>
 
   <div class="date">21 · 12 · 2026</div>
+
+  <!-- CONTADOR DE TIEMPO JUNTOS -->
+
+  <div class="counter">
+
+    <div class="counter-heading">
+      JUNTOS DESDE EL
+    </div>
+
+    <div class="counter-date">
+      21 de agosto de 2026
+    </div>
+
+    <div class="counter-calendar" id="elapsed-calendar">
+      Calculando...
+    </div>
+
+    <div class="counter-units">
+
+      <div class="counter-unit">
+        <span class="counter-number" id="hours">00</span>
+        <span class="counter-label">HORAS</span>
+      </div>
+
+      <div class="counter-unit">
+        <span class="counter-number" id="minutes">00</span>
+        <span class="counter-label">MINUTOS</span>
+      </div>
+
+      <div class="counter-unit">
+        <span class="counter-number" id="seconds">00</span>
+        <span class="counter-label">SEGUNDOS</span>
+      </div>
+
+    </div>
+
+    <div class="counter-footer">
+      Y cada segundo, te volvería a elegir. ♡
+    </div>
+
+  </div>
 
   <button onclick="changeScreen('welcome', 'message')">
     Hay algo que quiero contarte...
@@ -465,6 +580,8 @@ button:hover {
 
 <script>
 
+/* TRANSICIONES ENTRE PANTALLAS */
+
 function changeScreen(currentId, nextId) {
 
   const current = document.getElementById(currentId);
@@ -484,6 +601,129 @@ function changeScreen(currentId, nextId) {
   });
 
 }
+
+
+/* CONTADOR DE TIEMPO JUNTOS */
+
+/*
+  Inicio: 21 de agosto de 2026, 03:00 AM
+  Zona horaria: Argentina (UTC-3)
+*/
+
+const startYear = 2026;
+const startMonth = 8;
+const startDay = 21;
+const startHour = 3;
+
+const argentinaTime = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Argentina/Buenos_Aires",
+  year: "numeric",
+  month: "numeric",
+  day: "numeric",
+  hour: "numeric",
+  minute: "numeric",
+  second: "numeric",
+  hourCycle: "h23"
+});
+
+function updateCounter() {
+
+  const nowParts = argentinaTime.formatToParts(new Date());
+
+  const getPart = (type) =>
+    Number(nowParts.find(part => part.type === type).value);
+
+  const nowYear = getPart("year");
+  const nowMonth = getPart("month");
+  const nowDay = getPart("day");
+  const nowHour = getPart("hour");
+  const nowMinute = getPart("minute");
+  const nowSecond = getPart("second");
+
+  // Convertimos la hora argentina a una fecha de cálculo.
+  const now = Date.UTC(
+    nowYear,
+    nowMonth - 1,
+    nowDay,
+    nowHour,
+    nowMinute,
+    nowSecond
+  );
+
+  const start = Date.UTC(
+    startYear,
+    startMonth - 1,
+    startDay,
+    startHour,
+    0,
+    0
+  );
+
+  // Evita mostrar valores negativos antes de la fecha inicial.
+  if (now < start) {
+    document.getElementById("elapsed-calendar").textContent =
+      "Nuestra historia está por comenzar ♡";
+    return;
+  }
+
+  // Calculamos los meses completos de calendario.
+  let months =
+    (nowYear - startYear) * 12 +
+    (nowMonth - startMonth);
+
+  function getAnniversary(monthCount) {
+    return Date.UTC(
+      startYear,
+      startMonth - 1 + monthCount,
+      startDay,
+      startHour,
+      0,
+      0
+    );
+  }
+
+  if (getAnniversary(months) > now) {
+    months--;
+  }
+
+  const anniversary = getAnniversary(months);
+
+  // Calculamos los días y el tiempo restante.
+  let remaining = now - anniversary;
+
+  const days = Math.floor(remaining / 86400000);
+  remaining %= 86400000;
+
+  const hours = Math.floor(remaining / 3600000);
+  remaining %= 3600000;
+
+  const minutes = Math.floor(remaining / 60000);
+  remaining %= 60000;
+
+  const seconds = Math.floor(remaining / 1000);
+
+  // Actualizamos la pantalla.
+  document.getElementById("elapsed-calendar").textContent =
+    months + (months === 1 ? " mes" : " meses") +
+    ", " +
+    days + (days === 1 ? " día" : " días");
+
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2, "0");
+
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2, "0");
+
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2, "0");
+
+}
+
+// Primera actualización inmediata.
+updateCounter();
+
+// Se actualiza cada segundo.
+setInterval(updateCounter, 1000);
 
 </script>
 
